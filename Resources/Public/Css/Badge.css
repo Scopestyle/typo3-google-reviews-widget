@@ -1,0 +1,63 @@
+.grw-widget--layout-badge {
+    display: inline-flex;
+    padding: 0;
+}
+
+.grw-badge {
+    min-width: 182px;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
+.grw-badge-brand {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 100%;
+}
+
+.grw-badge-ratingline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.grw-badge-score {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--grw-text);
+}
+
+.grw-badge-stars {
+    display: inline-flex;
+    gap: 1px;
+}
+
+.grw-badge-stars .grw-star {
+    width: 20px;
+    height: 20px;
+}
+
+.grw-badge-count {
+    margin: 0;
+    font-size: 14px;
+}
+
+.grw-badge-count a {
+    color: var(--grw-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.grw-badge-count a:hover,
+.grw-badge-count a:focus-visible {
+    color: var(--grw-accent);
+}
+
+@media (max-width: 600px) {
+    .grw-badge {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{inlineCss}">
+    <style><f:format.raw>{inlineCss}</f:format.raw></style>
+</f:if>
+<f:if condition="{widget.isError}">
+    <f:then>
+        <div class="grw-widget grw-widget--error grw-widget--theme-{settings.colorMode} {settings.customCssClass}" role="status">
+            <p class="grw-error-text">{widget.errorMessage}</p>
+        </div>
+    </f:then>
+    <f:else>
+        <f:switch expression="{settings.layout}">
+            <f:case value="badge">
+                <f:render partial="Reviews/Layouts/Badge" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="floating-badge">
+                <f:render partial="Reviews/Layouts/FloatingBadge" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="carousel">
+                <f:render partial="Reviews/Layouts/Carousel" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="simple-carousel">
+                <f:render partial="Reviews/Layouts/SimpleCarousel" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="slider">
+                <f:render partial="Reviews/Layouts/Slider" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="review-wall">
+                <f:render partial="Reviews/Layouts/Wall" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:case value="sidebar">
+                <f:render partial="Reviews/Layouts/Sidebar" arguments="{widget: widget, settings: settings}" />
+            </f:case>
+            <f:defaultCase>
+                <f:render partial="Reviews/Layouts/Wall" arguments="{widget: widget, settings: settings}" />
+            </f:defaultCase>
+        </f:switch>
+    </f:else>
+</f:if>
+<f:if condition="{inlineJs}">
+    <script><f:format.raw>{inlineJs}</f:format.raw></script>
+</f:if>
+</html>

@@ -1,0 +1,18 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  WCG\GoogleReviewsWidget\:
+    resource: '../Classes/*'
+
+  WCG\GoogleReviewsWidget\Service\Scraper\PlaywrightCliScraper:
+    tags: [ 'google_reviews_widget.scraper' ]
+
+  WCG\GoogleReviewsWidget\Service\Scraper\HttpFallbackScraper:
+    tags: [ 'google_reviews_widget.scraper' ]
+
+  WCG\GoogleReviewsWidget\Service\GoogleReviewsProvider:
+    arguments:
+      $scrapers: !tagged_iterator 'google_reviews_widget.scraper'

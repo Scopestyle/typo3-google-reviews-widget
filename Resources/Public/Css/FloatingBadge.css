@@ -1,0 +1,120 @@
+/* Floating Badge Layout Specific Styles */
+
+.grw-widget--layout-floating-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 300px;
+    pointer-events: auto;
+    
+    /* Override base .grw-widget styles to remove extra frame */
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.grw-floating-badge {
+    background: var(--grw-surface, #ffffff);
+    border: 1px solid #e5ebf5;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(17, 27, 45, 0.12), 0 4px 8px rgba(17, 27, 45, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grw-floating-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(17, 27, 45, 0.16), 0 6px 12px rgba(17, 27, 45, 0.12);
+}
+
+/* Dark theme support */
+.grw-widget--layout-floating-badge.grw-widget--theme-dark .grw-floating-badge {
+    background: var(--grw-surface, #1d2430);
+    border-color: #303744;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.16);
+}
+
+.grw-widget--layout-floating-badge.grw-widget--theme-dark .grw-floating-badge:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), 0 6px 12px rgba(0, 0, 0, 0.24);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .grw-widget--layout-floating-badge {
+        bottom: 16px;
+        right: 16px;
+        max-width: 250px;
+    }
+    
+    .grw-floating-badge {
+        padding: 12px;
+        border-radius: 12px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .grw-widget--layout-floating-badge {
+        bottom: 12px;
+        right: 12px;
+        max-width: 200px;
+    }
+    
+    .grw-floating-badge {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Ensure floating badge doesn't interfere with page content */
+body {
+    padding-right: 0 !important; /* Override any existing padding that might conflict */
+}
+
+/* Animation for initial appearance */
+.grw-widget--layout-floating-badge {
+    animation: grw-float-in 0.5s ease-out;
+}
+
+@keyframes grw-float-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .grw-floating-badge {
+        border-width: 2px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .grw-widget--layout-floating-badge {
+        animation: none;
+    }
+    
+    .grw-floating-badge {
+        transition: none;
+    }
+    
+    .grw-floating-badge:hover {
+        transform: none;
+    }
+}

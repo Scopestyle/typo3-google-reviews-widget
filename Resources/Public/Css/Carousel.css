@@ -1,0 +1,335 @@
+.grw-widget--layout-carousel {
+    padding: 0;
+    --grw-slides-per-view: 3;
+    --grw-carousel-gap: 18px;
+}
+
+.grw-carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.grw-carousel-brandwrap {
+    min-width: 0;
+}
+
+.grw-carousel-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.grw-carousel-googlelogo {
+    width: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.grw-carousel-googlelogo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.grw-carousel-brandtitle {
+    font-size: 1.7rem;
+    line-height: 1.1;
+    margin-bottom: 3px;
+    color: var(--grw-text);
+}
+
+.grw-carousel-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--grw-muted);
+}
+
+.grw-carousel-score {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--grw-text);
+}
+
+.grw-carousel-stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.grw-carousel-count {
+    font-size: 1rem;
+}
+
+.grw-carousel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #5a7df9;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease-in-out 0s;
+    box-shadow: 0 10px 24px rgba(67, 112, 240, 0.24);
+}
+
+.grw-carousel-cta:hover,
+.grw-carousel-cta:focus-visible {
+    color: #fff;
+    background: #4d73f6;
+}
+
+.grw-carousel-track {
+    display: flex;
+    gap: var(--grw-carousel-gap);
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+}
+
+.grw-carousel-viewport {
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    touch-action: pan-y;
+}
+
+.grw-carousel-viewport:active {
+    cursor: grabbing;
+}
+
+.grw-carousel-shell {
+    display: grid;
+    gap: 16px;
+}
+
+.grw-carousel-viewport {
+    overflow: hidden;
+}
+
+.grw-carousel-slide {
+    flex: 0 0 calc((100% - (var(--grw-carousel-gap) * (var(--grw-slides-per-view) - 1))) / var(--grw-slides-per-view));
+    min-width: 0;
+}
+
+.grw-carousel-card {
+    background: var(--grw-surface);
+    border: 1px solid #e5ebf5;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 100%;
+    box-shadow: 0 6px 16px rgba(17, 27, 45, 0.05);
+    display: grid;
+    align-content: start;
+    gap: 12px;
+}
+
+.grw-widget--theme-dark .grw-carousel-card {
+    border-color: #303744;
+}
+
+.grw-carousel-cardhead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+}
+.grw-carousel-avatarwrap { position: relative; }
+
+.grw-carousel-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7f90a7 0%, #5f7997 100%);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex: 0 0 auto;
+    object-fit: cover;
+}
+
+.grw-carousel-avatar--image {
+    background: #edf2fb;
+}
+
+.grw-carousel-authorblock {
+    min-width: 0;
+    line-height: 15px;
+}
+
+.grw-carousel-name {
+    display: block;
+    font-size: 1rem;
+    color: var(--grw-text);
+}
+
+.grw-carousel-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    color: var(--grw-muted);
+    font-size: .9rem;
+}
+
+.grw-carousel-googlemark {
+    display: block;
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+}
+
+.grw-widget--theme-dark .grw-carousel-googlemark {
+    background: #fff;
+    border-color: #fff;
+}
+
+.grw-carousel-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.grw-carousel-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: #dce6f6;
+}
+
+.grw-carousel-text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--grw-text);
+    display: -webkit-box;
+    line-clamp: 5;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.grw-carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.grw-carousel-navbutton {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #d8e0ee;
+    background: #fff;
+    color: var(--grw-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.grw-carousel-chevron {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grw-carousel-chevron svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.grw-carousel-navbutton:hover,
+.grw-carousel-navbutton:focus-visible {
+    transform: translateY(-1px);
+    border-color: #adc0e4;
+}
+
+.grw-carousel-navbutton:disabled {
+    opacity: .4;
+    cursor: default;
+    transform: none;
+}
+
+.grw-widget--theme-dark .grw-carousel-navbutton {
+    background: #1d2430;
+    border-color: #303744;
+    color: #f3f6fb;
+}
+
+.grw-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1 1 auto;
+}
+
+.grw-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #c8d2e2;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.grw-carousel-dot.is-active {
+    transform: scale(1.2);
+    background: var(--grw-accent);
+}
+
+@media (max-width: 600px) {
+    .grw-carousel-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grw-carousel-googleicon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .grw-carousel-brandtitle {
+        font-size: 1.45rem;
+    }
+
+    .grw-carousel-score {
+        font-size: 1.55rem;
+    }
+
+    .grw-widget--layout-carousel {
+        --grw-carousel-gap: 14px;
+    }
+
+    .grw-carousel-nav {
+        gap: 12px;
+    }
+}

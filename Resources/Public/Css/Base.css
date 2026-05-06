@@ -1,0 +1,225 @@
+.grw-widget {
+    --grw-bg: linear-gradient(165deg, #ffffff 0%, #f4f8ff 100%);
+    --grw-text: #1d1f23;
+    --grw-muted: #5e6470;
+    --grw-border: #d8e0ee;
+    --grw-accent: #1a73e8;
+    --grw-star: #fbbc04;
+    --grw-surface: rgba(255, 255, 255, 0.9);
+    --grw-color-google-blue: #4285f4;
+    --grw-color-google-blue-hover: #3367d6;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    color: var(--grw-text);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.grw-widget--theme-dark {
+    --grw-bg: linear-gradient(165deg, #1f252d 0%, #13181d 100%);
+    --grw-text: #f3f6fb;
+    --grw-muted: #b2bccb;
+    --grw-border: #343c47;
+    --grw-accent: #8ab4f8;
+    --grw-surface: rgba(20, 26, 33, 0.92);
+    box-shadow: none;
+}
+
+.grw-stars {
+    display: inline-flex;
+    gap: 1px;
+}
+
+.grw-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+    flex: 0 0 auto;
+}
+
+.grw-stars .grw-star,
+.grw-item-rating .grw-star {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.grw-star.is-filled {
+    color: var(--grw-star);
+}
+
+/* Review text with linked "Mehr" / "More" */
+.grw-review-text-link {
+    color: var(--grw-accent, #1a73e8);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.grw-review-text-link:hover {
+    text-decoration: underline;
+    color: var(--grw-accent, #1557b0);
+}
+
+.grw-widget--theme-dark .grw-review-text-link {
+    color: var(--grw-accent, #8ab4f8);
+}
+
+.grw-widget--theme-dark .grw-review-text-link:hover {
+    color: #a5c2f0;
+}
+
+.grw-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Dark theme */
+.grw-widget--theme-dark .grw-text-expandable.grw-text-collapsed::after {
+    background: linear-gradient(to right, transparent 0%, #1f252d 70%);
+}
+
+.grw-widget--theme-dark .grw-text-toggle {
+    color: var(--grw-accent, #8ab4f8);
+}
+
+.grw-widget--theme-dark .grw-text-toggle:hover {
+    color: #a5c2f0;
+}
+
+.grw-star.is-empty {
+    color: #d2d8e2;
+}
+
+.grw-stars .grw-star.is-half {
+    color: transparent;
+    background: linear-gradient(90deg, var(--grw-star) 50%, #d2d8e2 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.grw-item-rating {
+    display: inline-flex;
+    gap: 1px;
+    margin-top: 4px;
+    align-items: center;
+    min-height: 20px;
+}
+
+.grw-item-rating .grw-star {
+    width: 18px;
+    height: 18px;
+}
+
+.grw-star-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.grw-star-icon--small {
+    width: 18px;
+    height: 18px;
+}
+
+.grw-star-icon--fill {
+    position: absolute;
+    inset: 0;
+}
+
+.grw-star.is-half .grw-star-icon--fill {
+    clip-path: inset(0 50% 0 0);
+}
+
+.grw-item-rating .is-empty {
+    color: #d2d8e2;
+}
+
+/* Expandable Text Functionality */
+.grw-text-expandable {
+    position: relative;
+}
+
+.grw-text-expandable.grw-text-collapsed {
+    max-height: 3.6em; /* Approximately 3 lines */
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.grw-text-expandable.grw-text-collapsed::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 1.2em;
+    background: linear-gradient(to right, transparent 0%, var(--grw-bg-color, #ffffff) 70%);
+    pointer-events: none;
+}
+
+.grw-text-toggle {
+    display: inline-block;
+    color: var(--grw-link-color, #1a73e8);
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: color 0.2s ease;
+}
+
+.grw-text-toggle:hover {
+    text-decoration: underline;
+    color: var(--grw-link-hover-color, #1557b0);
+}
+
+/* Dark theme */
+.grw-widget--theme-dark .grw-text-expandable.grw-text-collapsed::after {
+    background: linear-gradient(to right, transparent 0%, var(--grw-bg-color-dark, #1a202c) 70%);
+}
+
+.grw-widget--theme-dark .grw-text-toggle {
+    color: var(--grw-link-color-dark, #63b3ed);
+}
+
+.grw-widget--theme-dark .grw-text-toggle:hover {
+    color: var(--grw-link-hover-color-dark, #90cdf4);
+}
+
+.grw-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.grw-widget--error {
+    border-color: #efc7c5;
+    background: linear-gradient(165deg, #fff 0%, #fff4f3 100%);
+}
+
+.grw-error-text {
+    margin: 0;
+    color: #8b2f2a;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .grw-widget {
+        padding: 14px;
+    }
+}

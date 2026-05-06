@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-05-05T00:00:00Z" product-name="google_reviews_widget">
+    <header/>
+    <body>
+      <trans-unit id="tt_content.CType.googlereviewswidget_widget" resname="tt_content.CType.googlereviewswidget_widget">
+        <source>Google Reviews Widget</source>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.general" resname="flexform.sheet.general">
+        <source>Google Reviews</source>
+      </trans-unit>
+      <trans-unit id="flexform.mapsUrl.label" resname="flexform.mapsUrl.label">
+        <source>Google Maps business URL</source>
+      </trans-unit>
+      <trans-unit id="flexform.mapsUrl.description" resname="flexform.mapsUrl.description">
+        <source>Paste a public Google Maps business or place share URL.</source>
+      </trans-unit>
+      <trans-unit id="flexform.maxReviews.label" resname="flexform.maxReviews.label">
+        <source>Max reviews to show</source>
+      </trans-unit>
+      <trans-unit id="flexform.maxReviews.description" resname="flexform.maxReviews.description">
+        <source>Number of reviews rendered in the frontend widget.</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.label" resname="flexform.minRating.label">
+        <source>Minimum review rating</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.description" resname="flexform.minRating.description">
+        <source>Show only reviews with this star rating or higher.</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.item.1" resname="flexform.minRating.item.1">
+        <source>1 star and above</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.item.2" resname="flexform.minRating.item.2">
+        <source>2 stars and above</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.item.3" resname="flexform.minRating.item.3">
+        <source>3 stars and above</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.item.4" resname="flexform.minRating.item.4">
+        <source>4 stars and above</source>
+      </trans-unit>
+      <trans-unit id="flexform.minRating.item.5" resname="flexform.minRating.item.5">
+        <source>5 stars only</source>
+      </trans-unit>
+      <trans-unit id="flexform.cacheTtlHours.label" resname="flexform.cacheTtlHours.label">
+        <source>Cache lifetime in hours</source>
+      </trans-unit>
+      <trans-unit id="flexform.cacheTtlHours.description" resname="flexform.cacheTtlHours.description">
+        <source>Use 1-24 hours to avoid scraping on every page request.</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.label" resname="flexform.layout.label">
+        <source>Frontend layout</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.description" resname="flexform.layout.description">
+        <source>Select the default widget presentation. Badge is implemented first; unimplemented layouts currently fall back to the standard review list.</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.badge" resname="flexform.layout.item.badge">
+        <source>Badge</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.carousel" resname="flexform.layout.item.carousel">
+        <source>Carousel</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.simpleCarousel" resname="flexform.layout.item.simpleCarousel">
+        <source>Simple Carousel</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.slider" resname="flexform.layout.item.slider">
+        <source>Slider</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.floatingBadge" resname="flexform.layout.item.floatingBadge">
+        <source>Floating Badge</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.carouselPhotos" resname="flexform.layout.item.carouselPhotos">
+        <source>Carousel with Photos</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.reviewWall" resname="flexform.layout.item.reviewWall">
+        <source>Review Wall</source>
+      </trans-unit>
+      <trans-unit id="flexform.layout.item.sidebar" resname="flexform.layout.item.sidebar">
+        <source>Sidebar</source>
+      </trans-unit>
+      <trans-unit id="flexform.colorMode.label" resname="flexform.colorMode.label">
+        <source>Color mode</source>
+      </trans-unit>
+      <trans-unit id="flexform.colorMode.description" resname="flexform.colorMode.description">
+        <source>Choose the default light or dark badge appearance.</source>
+      </trans-unit>
+      <trans-unit id="flexform.colorMode.item.light" resname="flexform.colorMode.item.light">
+        <source>Light</source>
+      </trans-unit>
+      <trans-unit id="flexform.colorMode.item.dark" resname="flexform.colorMode.item.dark">
+        <source>Dark</source>
+      </trans-unit>
+      <trans-unit id="flexform.customCssClass.label" resname="flexform.customCssClass.label">
+        <source>Custom CSS class</source>
+      </trans-unit>
+      <trans-unit id="flexform.customCssClass.description" resname="flexform.customCssClass.description">
+        <source>Optional custom class for project-specific styling via TypoScript or sitepackage CSS.</source>
+      </trans-unit>
+      <trans-unit id="flexform.hidePhotos.label" resname="flexform.hidePhotos.label">
+        <source>Hide review photos</source>
+      </trans-unit>
+      <trans-unit id="flexform.hidePhotos.description" resname="flexform.hidePhotos.description">
+        <source>Hide photos from reviews to show only text and ratings. Photos are shown by default.</source>
+      </trans-unit>
+      <trans-unit id="flexform.hidePhotos.item" resname="flexform.hidePhotos.item">
+        <source>Hide photos in all layouts</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,20 @@
+<section class="grw-widget grw-widget--layout-floating-badge grw-widget--theme-{settings.colorMode} {settings.customCssClass}" aria-label="Google Reviews floating badge">
+    <span class="grw-visually-hidden">{widget.businessName}</span>
+    <div class="grw-floating-badge">
+        <div class="grw-badge-brand" aria-hidden="true">
+            <f:render partial="Reviews/Components/GoogleIcon" />
+        </div>
+        <div class="grw-badge-ratingline">
+            <span class="grw-badge-score"><f:format.number decimals="1" decimalSeparator=",">{widget.rating}</f:format.number></span>
+            <f:render partial="Reviews/Components/Stars" arguments="{starStates: widget.ratingStarStates, wrapperClass: 'grw-badge-stars', iconClass: 'grw-star-icon', ratingValue: widget.rating}" />
+        </div>
+        <f:if condition="{widget.totalReviews}">
+            <p class="grw-badge-count">
+                <f:link.external uri="{settings.mapsUrl}" target="_blank" rel="noopener noreferrer nofollow">
+                    <f:format.number decimals="0" thousandsSeparator=",">{widget.totalReviews}</f:format.number>
+                    <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:reviews" default="Reviews" />
+                </f:link.external>
+            </p>
+        </f:if>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+plugin.tx_googlereviewswidget {
+  settings {
+    layout = badge
+    colorMode = light
+    minRating = 1
+    customCssClass =
+  }
+  view {
+    templateRootPaths {
+      10 = EXT:google_reviews_widget/Resources/Private/Templates/
+    }
+    partialRootPaths {
+      10 = EXT:google_reviews_widget/Resources/Private/Partials/
+    }
+    layoutRootPaths {
+      10 = EXT:google_reviews_widget/Resources/Private/Layouts/
+    }
+  }
+}
+
+tt_content.list.20.googlereviewswidget_widget = EXTBASEPLUGIN
+tt_content.list.20.googlereviewswidget_widget {
+  extensionName = GoogleReviewsWidget
+  pluginName = Widget
+  vendorName = WCG
+}

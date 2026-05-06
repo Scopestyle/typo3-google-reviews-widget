@@ -1,0 +1,211 @@
+/* Slider Layout Specific Styles */
+.grw-widget--layout-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    --grw-slides-per-view: 1 !important; /* Always 1 slide for slider */
+}
+
+.grw-widget--layout-slider .grw-carousel-shell {
+    max-width: 600px; /* Limit width for better readability */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.grw-widget--layout-slider .grw-carousel-track {
+    gap: 0; /* Remove gap between slides */
+}
+
+.grw-slider-avatarwrap { position: relative;  }
+.grw-slider-avatar { width: 44px; height: 44px; }
+.grw-slider-googlemark {
+    display: block;
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+}
+.grw-slider-date { font-size: .85rem; color: var(--grw-muted); margin-top: 4px; }
+
+.grw-widget--theme-dark .grw-slider-googlemark {
+    background: #fff;
+    border-color: #fff;
+}
+
+/* Single slide per view - THIS IS KEY */
+.grw-widget--layout-slider .grw-carousel-slide {
+    flex: 0 0 100% !important; /* Show only one slide at a time */
+    max-width: 100% !important;
+}
+
+.grw-widget--layout-slider .grw-slider-card {
+    padding: 2rem;
+    margin: 0;
+    text-align: center;
+}
+
+/* Center the card head */
+.grw-widget--layout-slider .grw-slider-cardhead--centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.grw-widget--layout-slider .grw-slider-authorblock--centered {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Larger star rating */
+.grw-widget--layout-slider .grw-slider-rating {
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.grw-widget--layout-slider .grw-item-rating--centered {
+    transform: scale(1.3);
+}
+
+/* Better typography for single review display */
+.grw-widget--layout-slider .grw-slider-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.grw-widget--layout-slider .grw-slider-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: none;
+    text-align: center;
+    margin: 1.5rem 0 0 0;
+    border: none;
+    padding: 0;
+}
+
+/* Navigation buttons with better positioning */
+.grw-widget--layout-slider .grw-carousel-navbutton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 50% !important;
+    width: 50px !important;
+    height: 50px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.grw-widget--layout-slider .grw-carousel-navbutton:hover {
+    background: white !important;
+    border-color: #cbd5e1 !important;
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+.grw-widget--layout-slider .grw-carousel-navbutton:first-of-type {
+    left: -25px;
+}
+
+.grw-widget--layout-slider .grw-carousel-navbutton:last-of-type {
+    right: -25px;
+}
+
+/* Dark theme navigation buttons */
+.grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-navbutton {
+    background: rgba(29, 36, 48, 0.9) !important;
+    border: 2px solid #48566a !important;
+    color: #f3f6fb !important;
+}
+
+.grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-navbutton:hover {
+    background: #1d2430 !important;
+    border-color: #606f85 !important;
+}
+
+/* Dots/Indicators at the bottom */
+.grw-widget--layout-slider .grw-carousel-dots {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.grw-widget--layout-slider .grw-carousel-dot {
+    width: 12px !important;
+    height: 12px !important;
+    border-radius: 50% !important;
+    background: #e2e8f0 !important;
+    border: none !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.grw-widget--layout-slider .grw-carousel-dot.is-active {
+    background: #3b82f6 !important;
+    transform: scale(1.2);
+}
+
+/* Dark theme dots */
+.grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-dot {
+    background: #48566a !important;
+}
+
+.grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-dot.is-active {
+    background: #60a5fa !important;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .grw-widget--layout-slider {
+        min-height: 250px;
+    }
+    
+    .grw-widget--layout-slider .grw-slider-card {
+        padding: 1.5rem !important;
+    }
+    
+    .grw-widget--layout-slider .grw-slider-avatar--large {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 1.5rem !important;
+    }
+    
+    .grw-widget--layout-slider .grw-carousel-navbutton {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .grw-widget--layout-slider .grw-carousel-navbutton:first-of-type {
+        left: -20px;
+    }
+    
+    .grw-widget--layout-slider .grw-carousel-navbutton:last-of-type {
+        right: -20px;
+    }
+    
+    /* Dark theme mobile navigation */
+    .grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-navbutton {
+        background: rgba(29, 36, 48, 0.9) !important;
+        border: 2px solid #48566a !important;
+    }
+    
+    .grw-widget--layout-slider.grw-widget--theme-dark .grw-carousel-navbutton:hover {
+        background: #1d2430 !important;
+        border-color: #606f85 !important;
+    }
+}

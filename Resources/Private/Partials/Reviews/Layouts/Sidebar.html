@@ -1,0 +1,104 @@
+{namespace grw=WCG\GoogleReviewsWidget\ViewHelpers}
+<section id="{carouselId}" class="grw-widget grw-widget--layout-sidebar grw-widget--theme-{settings.colorMode} {settings.customCssClass}" aria-label="Google Reviews sidebar" data-grw-carousel tabindex="0">
+    
+    <header class="grw-carousel-header">
+        <div class="grw-carousel-brandwrap">
+            <div class="grw-carousel-brand">
+                <span class="grw-carousel-googlelogo" aria-hidden="true">
+                    <f:render partial="Reviews/Components/GoogleLogo" />
+                </span>
+                <span class="grw-carousel-brandtitle">
+                    <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:reviews" default="Reviews" />
+                </span>
+            </div>
+            <div class="grw-carousel-summary">
+                <span class="grw-carousel-score"><f:format.number decimals="1" decimalSeparator=",">{widget.rating}</f:format.number></span>
+                <f:render partial="Reviews/Components/Stars" arguments="{starStates: widget.ratingStarStates, wrapperClass: 'grw-carousel-stars', iconClass: 'grw-star-icon', ratingValue: widget.rating}" />
+                <span class="grw-carousel-count">(<f:format.number decimals="0" thousandsSeparator=",">{widget.totalReviews}</f:format.number>)</span>
+            </div>
+        </div>
+
+        <f:if condition="{settings.mapsUrl}">
+            <f:link.external uri="{settings.mapsUrl}" target="_blank" rel="noopener noreferrer nofollow" class="grw-carousel-cta">
+                <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:carousel.cta" default="Review us on Google" />
+            </f:link.external>
+        </f:if>
+    </header>
+
+    <div class="grw-carousel-shell">
+        <div class="grw-carousel-viewport" data-grw-carousel-viewport>
+            <div class="grw-carousel-track" role="list" data-grw-carousel-track>
+                <f:for each="{widget.reviews}" as="review" iteration="reviewIteration">
+                    <article class="grw-carousel-slide" role="listitem" data-grw-carousel-slide>
+                        <div class="grw-sidebar-card">
+
+                            <div class="grw-sidebar-cardhead">
+                                <div class="grw-sidebar-avatarwrap">
+                                    <f:if condition="{review.avatarUrl}">
+                                        <f:then>
+                                            <img class="grw-sidebar-avatar grw-sidebar-avatar--image" src="{review.avatarUrl}" alt="" loading="lazy" />
+                                        </f:then>
+                                        <f:else>
+                                            <div class="grw-sidebar-avatar" aria-hidden="true">{review.reviewerName -> f:format.crop(maxCharacters: 1)}</div>
+                                        </f:else>
+                                    </f:if>
+                                    <span class="grw-sidebar-googlemark" aria-hidden="true">
+                                        <f:render partial="Reviews/Components/GoogleIcon" />
+                                    </span>
+                                </div>
+                                <div class="grw-sidebar-authorblock">
+                                    <strong class="grw-sidebar-name">{review.reviewerName}</strong>
+                                    <div class="grw-sidebar-rating">
+                                        <f:render partial="Reviews/Components/Stars" arguments="{starStates: review.ratingStarStates, wrapperClass: 'grw-item-rating', iconClass: 'grw-star-icon', ratingValue: review.rating}" />
+                                    </div>
+                                    <div class="grw-sidebar-meta">
+                                        <time class="grw-sidebar-date">{review.date}</time>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <f:if condition="{review.text}">
+                                <div class="grw-sidebar-content">
+                                    <p class="grw-sidebar-text">{review.text -> grw:linkMoreText(url: settings.mapsUrl) -> f:format.nl2br()}</p>
+                                </div>
+                            </f:if>
+
+                            <f:if condition="{review.photos} && !{settings.hidePhotos}">
+                                <div class="grw-sidebar-photos" data-lightbox-gallery="grw-review-{reviewIteration.index}">
+                                    <f:for each="{review.photos}" as="photo" iteration="photoIteration">
+                                        <img class="grw-sidebar-photo" src="{photo}" alt="Review photo {photoIteration.cycle}" loading="lazy" 
+                                             data-lightbox="true" 
+                                             data-lightbox-src="{photo -> grw:googlePhotosHighQuality()}" 
+                                             data-lightbox-caption="Photo {photoIteration.cycle} by {review.reviewerName}" />
+                                    </f:for>
+                                </div>
+                            </f:if>
+
+                        </div>
+                    </article>
+                </f:for>
+            </div>
+        </div>
+
+        <div class="grw-carousel-nav grw-carousel-nav--sidebar">
+            <button class="grw-carousel-navbutton" type="button" data-grw-carousel-prev>
+                <span class="grw-carousel-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="grw-visually-hidden">Previous review</span>
+            </button>
+            <button class="grw-carousel-navbutton" type="button" data-grw-carousel-next>
+                <span class="grw-carousel-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="grw-visually-hidden">Next review</span>
+            </button>
+        </div>
+
+    </div>
+
+</section>

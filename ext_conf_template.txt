@@ -1,0 +1,17 @@
+# cat=external/enable; type=boolean; label=Allow CLI scraper execution
+allowCliExecution = 1
+
+# cat=external/text; type=string; label=Node.js binary path (leave default if available in PATH)
+nodeBinary = node
+
+# cat=external/text; type=string; label=Playwright scraper script absolute path (optional)
+playwrightScriptPath =
+
+# cat=external/int+; type=int[5-300]; label=CLI scraper timeout in seconds
+commandTimeout = 40
+
+# cat=widget/int+; type=int[1-24]; label=Default cache TTL (hours)
+defaultCacheTtlHours = 6
+
+# cat=widget/int+; type=int[1-20]; label=Default max reviews to render
+defaultMaxReviews = 6

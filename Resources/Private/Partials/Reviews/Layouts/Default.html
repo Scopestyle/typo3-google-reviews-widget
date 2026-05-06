@@ -1,0 +1,61 @@
+<section class="grw-widget grw-widget--layout-{settings.layout} grw-widget--theme-{settings.colorMode} {settings.customCssClass}" aria-label="Google Reviews">
+    <header class="grw-header">
+        <div class="grw-brand">Google</div>
+        <div class="grw-headline">
+            <h3 class="grw-title">{widget.businessName}</h3>
+            <div class="grw-meta">
+                <span class="grw-score">{widget.rating}</span>
+                <span class="grw-stars" aria-label="Rating: {widget.rating} out of 5">
+                    <f:for each="{widget.ratingStarStates}" as="starState">
+                        <f:if condition="{starState} == 'full'">
+                            <f:then>
+                                <span class="grw-star is-filled">&#9733;</span>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{starState} == 'half'">
+                                    <f:then>
+                                        <span class="grw-star is-half">&#9733;</span>
+                                    </f:then>
+                                    <f:else>
+                                        <span class="grw-star is-empty">&#9733;</span>
+                                    </f:else>
+                                </f:if>
+                            </f:else>
+                        </f:if>
+                    </f:for>
+                </span>
+                <span class="grw-count">({widget.totalReviews} reviews)</span>
+            </div>
+        </div>
+
+        <f:if condition="{settings.mapsUrl}">
+            <f:link.external uri="{settings.mapsUrl}" target="_blank" rel="noopener noreferrer nofollow" class="grw-cta">
+                <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:carousel.cta" default="Review us on Google" />
+            </f:link.external>
+        </f:if>
+    </header>
+
+    <ul class="grw-list">
+        <f:for each="{widget.reviews}" as="review">
+            <li class="grw-item">
+                <div class="grw-item-head">
+                    <strong class="grw-name">{review.reviewerName}</strong>
+                    <time class="grw-date">{review.date}</time>
+                </div>
+                <div class="grw-item-rating" aria-label="{review.rating} out of 5 stars">
+                    <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5}" as="star">
+                        <f:if condition="{star} <= {review.rating}">
+                            <f:then>
+                                <span class="grw-star is-filled">&#9733;</span>
+                            </f:then>
+                            <f:else>
+                                <span class="grw-star is-empty">&#9733;</span>
+                            </f:else>
+                        </f:if>
+                    </f:for>
+                </div>
+                <p class="grw-text">{review.text}</p>
+            </li>
+        </f:for>
+    </ul>
+</section>

@@ -1,0 +1,91 @@
+{namespace grw=WCG\GoogleReviewsWidget\ViewHelpers}
+<section class="grw-widget grw-widget--layout-review-wall grw-widget--theme-{settings.colorMode} {settings.customCssClass}" aria-label="Google Reviews wall" data-grw-wall tabindex="0">
+    
+    <header class="grw-wall-header">
+        <div class="grw-wall-brandwrap">
+            <div class="grw-wall-brand">
+                <span class="grw-wall-googlelogo" aria-hidden="true">
+                    <f:render partial="Reviews/Components/GoogleLogo" />
+                </span>
+                <span class="grw-wall-brandtitle">
+                    <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:reviews" default="Reviews" />
+                </span>
+            </div>
+            <div class="grw-wall-summary">
+                <span class="grw-wall-score"><f:format.number decimals="1" decimalSeparator=",">{widget.rating}</f:format.number></span>
+                <f:render partial="Reviews/Components/Stars" arguments="{starStates: widget.ratingStarStates, wrapperClass: 'grw-wall-stars', iconClass: 'grw-star-icon', ratingValue: widget.rating}" />
+                <span class="grw-wall-count">(<f:format.number decimals="0" thousandsSeparator=",">{widget.totalReviews}</f:format.number>)</span>
+            </div>
+        </div>
+
+        <f:if condition="{settings.mapsUrl}">
+            <f:link.external uri="{settings.mapsUrl}" target="_blank" rel="noopener noreferrer nofollow" class="grw-wall-cta">
+                <f:translate id="LLL:EXT:google_reviews_widget/Resources/Private/Language/locallang.xlf:carousel.cta" default="Review us on Google" />
+            </f:link.external>
+        </f:if>
+    </header>
+
+    <div class="grw-wall-grid" data-grw-masonry role="list">
+        <f:for each="{widget.reviews}" as="review" iteration="reviewIteration">
+            <article class="grw-wall-item" role="listitem" data-grw-wall-item>
+                <div class="grw-wall-card">
+
+                    <div class="grw-wall-cardhead">
+                        <div class="grw-wall-avatarwrap">
+                            <f:if condition="{review.avatarUrl}">
+                                <f:then>
+                                    <img class="grw-wall-avatar grw-wall-avatar--image" src="{review.avatarUrl}" alt="" loading="lazy" />
+                                </f:then>
+                                <f:else>
+                                    <div class="grw-wall-avatar" aria-hidden="true">{review.reviewerName -> f:format.crop(maxCharacters: 1)}</div>
+                                </f:else>
+                            </f:if>
+                            <span class="grw-wall-googlemark" aria-hidden="true">
+                                <f:render partial="Reviews/Components/GoogleIcon" />
+                            </span>
+                        </div>
+                        <div class="grw-wall-authorblock">
+                            <strong class="grw-wall-name">{review.reviewerName}</strong>
+                            <time class="grw-wall-date">{review.date}</time>
+                        </div>
+                    </div>
+                    
+                    <f:render partial="Reviews/Components/Stars" arguments="{starStates: review.ratingStarStates, wrapperClass: 'grw-wall-rating', iconClass: 'grw-star-icon', ratingValue: review.rating}" />
+                       
+                    <f:if condition="{review.text}">
+                        <div class="grw-wall-content">
+                            <p class="grw-wall-text">{review.text -> grw:linkMoreText(url: settings.mapsUrl) -> f:format.nl2br()}</p>
+                        </div>
+                    </f:if>
+
+                    <f:if condition="{review.photos} && !{settings.hidePhotos}">
+                        <div class="grw-wall-photos" data-lightbox-gallery="grw-review-{reviewIteration.index}">
+                            <f:for each="{review.photos}" as="photo" iteration="photoIteration">
+                                <f:if condition="{photoIteration.isFirst}">
+                                    <f:then>
+                                        <img class="grw-wall-photo grw-wall-photo--main" src="{photo}" alt="Review photo {photoIteration.cycle}" loading="lazy" 
+                                             data-lightbox="true" 
+                                             data-lightbox-src="{photo -> grw:googlePhotosHighQuality()}" 
+                                             data-lightbox-caption="Photo {photoIteration.cycle} by {review.reviewerName}" />
+                                        <f:if condition="{f:count(subject: review.photos)} > 1">
+                                            <span class="grw-wall-photo-count">+<f:format.number decimals="0">{f:count(subject: review.photos) - 1}</f:format.number></span>
+                                        </f:if>
+                                    </f:then>
+                                    <f:else>
+                                        <!-- Hidden photos for lightbox -->
+                                        <img class="grw-wall-photo--hidden" src="{photo}" alt="Review photo {photoIteration.cycle}" 
+                                             data-lightbox="true" 
+                                             data-lightbox-src="{photo -> grw:googlePhotosHighQuality()}" 
+                                             data-lightbox-caption="Photo {photoIteration.cycle} by {review.reviewerName}" loading="lazy" />
+                                    </f:else>
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </f:if>
+
+                </div>
+            </article>
+        </f:for>
+    </div>
+
+</section>
