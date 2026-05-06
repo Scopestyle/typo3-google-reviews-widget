@@ -1,4 +1,4 @@
-# 🌟 Google Reviews Widget for TYPO3
+# Google Reviews Widget for TYPO3
 
 [![TYPO3 12](https://img.shields.io/badge/TYPO3-12-orange.svg)](https://get.typo3.org/version/12)
 [![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
@@ -6,18 +6,18 @@
 
 A powerful TYPO3 extension that displays Google Reviews from any public Google Maps business URL **without requiring a Google API key**. Features multiple responsive layouts, lightbox photo galleries, and robust scraping architecture.
 
-## ✨ Features
+## Features
 
-- 🚀 **No API Key Required** - Scrapes public Google Maps data directly
-- 🎨 **Multiple Layouts**: Badge, Carousel, Slider, Wall, Sidebar, Floating Badge
-- 📱 **Fully Responsive** - Mobile-optimized with touch support
-- 🖼️ **Photo Lightbox** - Gallery viewing with keyboard navigation  
-- 🌐 **Multilingual** - German translations included
-- ⚡ **Smart Caching** - Configurable cache TTL to minimize scraping
-- 🎯 **Accessibility** - ARIA labels and keyboard navigation
-- 🔧 **Flexible Integration** - Easy template and styling customization
+- **No API Key Required** - Scrapes public Google Maps data directly
+- **Multiple Layouts**: Badge, Carousel, Slider, Wall, Sidebar, Floating Badge
+- **Fully Responsive** - Mobile-optimized with touch support
+- **Photo Lightbox** - Gallery viewing with keyboard navigation  
+- **Multilingual** - German translations included
+- **Smart Caching** - Configurable cache TTL to minimize scraping
+- **Accessibility** - ARIA labels and keyboard navigation
+- **Flexible Integration** - Easy template and styling customization
 
-## 🖼️ Layout Showcase
+## Layout Showcase
 
 | Layout | Description | Best For |
 |--------|-------------|----------|
@@ -28,9 +28,16 @@ A powerful TYPO3 extension that displays Google Reviews from any public Google M
 | **Slider** | Centered single review | Hero sections |
 | **Floating Badge** | Fixed position overlay | Site-wide display |
 
-## 🚀 Quick Start
+## One-Click Installation
 
-## 🚀 Quick Start
+**Copy and paste this command to install:**
+
+```bash
+composer require scopestyle/google-reviews-widget
+```
+> **Tip**: Click the copy button in the code block above to copy the command instantly!
+
+## Quick Start
 
 ### Install via Composer
 
@@ -49,9 +56,9 @@ vendor/bin/typo3 cache:flush
 1. Insert **Google Reviews Widget** plugin
 2. Paste your Google Maps business URL
 3. Configure layout and settings
-4. Done! 🎉
+4. Done!
 
-## 📦 Installation
+## Installation
 
 ### Option 1: Composer (Recommended)
 
@@ -76,7 +83,7 @@ Add to your TYPO3 project's `composer.json`:
 2. Place in `packages/google_reviews_widget/` 
 3. Activate in Extension Manager
 
-## ⚙️ Requirements
+## Requirements
 
 ### Runtime Dependencies
 - **TYPO3**: 12.4+ or 13.4+
@@ -90,7 +97,7 @@ npm install playwright
 npx playwright install chromium
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Backend Settings
 Configure in plugin settings:
@@ -108,9 +115,7 @@ Extension Manager settings:
 - `allowCliExecution`: Enable/disable scraping
 - `commandTimeout`: Scraper timeout (seconds)
 
-## 🏗️ Architecture
-
-## 🏗️ Architecture
+## Architecture
 
 ### Scraping Strategy
 This extension implements a robust dual-scraper approach:
@@ -142,7 +147,7 @@ Resources/
 ├── Public/JavaScript/                    # Interactive features
 ```
 
-## 🎨 Customization
+## Customization
 
 ### Custom Templates
 Override templates in your sitepackage:
@@ -176,7 +181,7 @@ Target specific layouts:
 .grw-widget--theme-dark { /* Dark theme overrides */ }
 ```
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -199,7 +204,7 @@ Target specific layouts:
 ### Debug Mode
 Enable detailed logging in Extension Manager settings.
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Please:
 
@@ -217,11 +222,11 @@ ddev start
 ddev composer install
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the **GPL-2.0-or-later** license - see the [LICENSE](LICENSE) file for details.
 
-## ⚖️ Legal & Compliance
+## Legal & Compliance
 
 **Important**: Web scraping may be subject to terms of service and local laws. Please:
 - Review Google's Terms of Service
@@ -229,19 +234,19 @@ This project is licensed under the **GPL-2.0-or-later** license - see the [LICEN
 - Use respectfully with appropriate caching
 - Consider rate limiting in high-traffic scenarios
 
-## 🛠️ Built With
+## Built With
 
 - **TYPO3 CMS** - Content Management System
 - **Playwright** - Browser automation
 - **Symfony Components** - HTTP client and utilities  
 - **Fluid** - TYPO3 templating engine
 
-## 📞 Support
+## Support
 
-- 🐛 **Issues**: [GitHub Issues](https://github.com/Scopestyle/typo3-google-reviews-widget/issues)
-- 📖 **Documentation**: This README + inline code documentation
-- 💬 **TYPO3 Community**: [TYPO3 Slack](https://typo3.org/community/meet/chat-slack)
-- 🌐 **Website**: [www.scopestyle.de](https://www.scopestyle.de)
+- **Issues**: [GitHub Issues](https://github.com/Scopestyle/typo3-google-reviews-widget/issues)
+- **Documentation**: This README + inline code documentation
+- **TYPO3 Community**: [TYPO3 Slack](https://typo3.org/community/meet/chat-slack)
+- **Website**: [www.viddeo.de](https://www.viddeo.de)
 
 ---
 
